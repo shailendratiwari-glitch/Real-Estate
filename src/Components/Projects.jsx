@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react' // 1. Fixed imports
+import React, { useState, useEffect } from 'react'
 import { assets, projectsData } from '../assets/assets';
 import { motion } from "motion/react"
 
@@ -6,13 +6,12 @@ const Projects = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsToShow, setCardsToShow] = useState(1);
 
-  // 2. Logic to update how many cards show based on screen size
   useEffect(() => {
     const updateCardsToShow = () => {
       if (window.innerWidth >= 1024) {
-        setCardsToShow(projectsData.length); // or a fixed number like 4
+        setCardsToShow(4); // Match this to your desktop grid (w-1/4)
       } else {
-        setCardsToShow(1);
+        setCardsToShow(1); // Mobile shows 1 card (w-full)
       }
     };
     updateCardsToShow();
@@ -21,6 +20,7 @@ const Projects = () => {
   }, []);
 
   const nextProject = () => {
+    // Prevent sliding past the end of the list
     setCurrentIndex((prevIndex) => (prevIndex + 1) % projectsData.length);
   };
 
@@ -30,11 +30,13 @@ const Projects = () => {
 
   return (
     <motion.div 
-          initial={{ x:-200, opacity: 0 }}
-          transition={{duration:1.5}}
-        whileInView={{ x:0, opacity: 1 }}
-        viewport={{once:true}}
-    className='container mx-auto py-4 pt-20 px-6 md:px-20 lg:px-32 my-20 w-full overflow-hidden' id='Projects'>
+      initial={{ x: -200, opacity: 0 }}
+      transition={{ duration: 1.5 }}
+      whileInView={{ x: 0, opacity: 1 }}
+      viewport={{ once: true }}
+      className='container mx-auto py-4 pt-20 px-6 md:px-20 lg:px-32 my-20 w-full overflow-hidden' 
+      id='Projects'
+    >
       <h1 className='text-2xl sm:text-4xl font-bold mb-2 text-center'>
         Projects <span className='underline underline-offset-4 decoration-1 font-light'>Completed</span>
       </h1>
@@ -55,11 +57,12 @@ const Projects = () => {
       {/* Project Slider Container */}
       <div className='overflow-hidden'>
         <div 
-          className='flex gap-8 transition-transform duration-500 ease-in-out'
-          style={{ transform: `translateX(-${(currentIndex * 100) / cardsToShow}%)` }} // 3. Removed space and added %
+          className='flex transition-transform duration-500 ease-in-out'
+          style={{ transform: `translateX(-${(currentIndex * 100) / cardsToShow}%)` }}
         >
           {projectsData.map((project, index) => (
-            <div key={index} className='relative flex-shrink-0 w-full sm:w-1/4'>
+            <div key={index} className='relative flex-shrink-0 w-full sm:w-1/4 px-2'> 
+              {/* Added px-2 for a small gap between cards */}
               <img src={project.image} alt={project.title} className='w-full h-auto mb-14' />
               <div className='absolute left-0 right-0 bottom-5 flex justify-center'>
                 <div className='inline-block bg-white w-3/4 px-4 py-2 shadow-md'>
